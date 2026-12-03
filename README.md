@@ -10,10 +10,11 @@ The project originally started as a Raspberry Pi Pico prototype and was later mi
 
 - ATtiny1616 breakout
 - Photoresistor
-- 10 kΩ resistor
+- 10 kΩ resistor (photoresistor voltage divider)
 - Passive buzzer
 - Momentary push button
 - Debug/status LED
+- 1 kΩ resistor (LED current limiting)
 - Battery power
 - UPDI programmer
 
@@ -112,6 +113,22 @@ This allows the sensor to adapt slowly to environmental changes without immediat
 
 Pin 4 currently drives a temporary debug/status LED.
 
+The LED uses a separate 1 kΩ current-limiting resistor.
+
+### LED Wiring
+
+```text
+Pin 4
+  |
+1 kΩ resistor
+  |
+LED anode (+)
+  |
+LED cathode (-)
+  |
+ GND
+```
+
 Current behavior:
 
 ```text
@@ -123,6 +140,10 @@ LED ON
 =
 Confirmed light trigger / cooldown active
 ```
+
+The LED only turns on for a confirmed photoresistor trigger.
+
+Pressing the manual push button does not turn on the debug LED.
 
 The LED is being used to verify real-world trigger behavior during testing.
 
@@ -257,10 +278,16 @@ Photoresistor
   |
   +---- Pin 0 / A0
   |
-10 kΩ
+10 kΩ resistor
   |
  GND
 ```
+
+The junction between the photoresistor and the 10 kΩ resistor connects to Pin 0 / A0.
+
+The 10 kΩ resistor is required to form the voltage divider.
+
+It is separate from the 1 kΩ resistor used by the debug LED.
 
 Pin 3 powers the sensor only while a measurement is being taken.
 
@@ -484,6 +511,17 @@ const float GLIDE_TAU = 0.3;
 
 const int UPDATE_MS = 5;
 ```
+
+---
+
+## Resistor Summary
+
+The current build uses two separate resistors:
+
+| Resistor | Function |
+|---|---|
+| 10 kΩ | Photoresistor voltage divider |
+| 1 kΩ | Debug/status LED current limiting |
 
 ---
 
