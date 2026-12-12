@@ -28,7 +28,7 @@ The project originally started as a Raspberry Pi Pico prototype and was later mi
 | Pin 2 | Push button |
 | Pin 3 | Photoresistor power |
 | Pin 4 | Debug/status LED |
-| Pin 7 | Passive buzzer |
+| Pin 7 | Passive buzzer (+) |
 | VIN | Battery input |
 | G | Ground |
 | UPDI | Programming |
